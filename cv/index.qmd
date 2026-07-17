@@ -428,9 +428,13 @@ cat(today)
 
 ## Professional Service
 
-**Chairman** [Dec. 2024 --- Curr.]{.cvdate}
+**Chairman** [Dec. 2024 --- Jun. 2025]{.cvdate}
 
 - Planning Committee, Japan NPO Research Association 27th Research Conference
+
+**Director** [Jun. 2026 --- Curr.]{.cvdate}
+
+- Board of Directors, Japan NPO Research Association
 
 :::
 
