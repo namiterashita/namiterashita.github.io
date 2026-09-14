@@ -673,7 +673,8 @@ research_projects <-
              sys_name = research_projectsjson$items$system_name,
              investigators.ja = investigators_ja,
              grant_number = grant_number,
-             category = research_projectsjson$items$category) |>
+             category = research_projectsjson$items$category,
+             research_project_owner_role = research_projectsjson$items$research_project_owner_role) |>
   mutate(from_date_j = str_replace(from_date, "-","年"),
          from_date_j = str_c(from_date_j, "月"),
          from_date_j = str_replace(from_date_j, "年0", "年"),
@@ -689,11 +690,13 @@ research_projects <-
          to_date_e = format(as.Date(to_date_e), "%b %Y"),
          co.invest = str_count(investigators.ja, ","),
          co.invest = case_when(co.invest == 0 ~ "単独",
-                               TRUE ~ "分担"))
+                               TRUE ~ "分担"),
+         owner_role = case_when(research_project_owner_role == "principal_investigator" ~ "代表",
+                                                research_project_owner_role == "coinvestigator" ~ "分担", TRUE ~ NA))
 
 research_projects <- research_projects |>
   mutate(list_web = paste0(
-    "1. **\\[", co.invest, "\\]** ", from_date_j, "-", to_date_j, ": ",
+    "1. **\\[", owner_role, "\\]** ", from_date_j, "-", to_date_j, ": ",
     offer_org.ja, " ", sys_name.ja, 
     " \"",research_project.ja, ".\" ")
   )
